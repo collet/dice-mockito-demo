@@ -4,8 +4,8 @@ import java.util.Random;
 
 public class Dice {
 
-    public final static int FACES = 6;
-    private Random rand;
+    public static final int FACES = 6;
+    private final Random rand;
 
     public Dice(Random rand) { this.rand = rand; }
 

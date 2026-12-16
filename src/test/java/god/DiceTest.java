@@ -9,7 +9,6 @@ import java.util.Random;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -20,7 +19,7 @@ public class DiceTest {
 	@Mock Random trickedRandom = mock(Random.class);
 
 	@Test
-	public void rollReturnsAValue() {
+	void rollReturnsAValue() {
 		theDice = new Dice(new Random());
 		for (int i = 0; i < 100; i++) {
 			int result = theDice.roll();
@@ -30,22 +29,17 @@ public class DiceTest {
 	}
 
 	@Test
-	public void identifyBadValuesGreaterThanNumberOfFaces() {
+	void identifyBadValuesGreaterThanNumberOfFaces() {
 		when(trickedRandom.nextInt(anyInt())).thenReturn(7);
 		theDice = new Dice(trickedRandom);
-		assertThrows(RuntimeException.class, () -> {
-			theDice.roll();
-		} );
+		assertThrows(RuntimeException.class, () -> theDice.roll());
 	}
 
 	@Test
-    public void identifyBadValuesLesserThanOne() {
-        when(trickedRandom.nextInt(eq(Dice.FACES))).thenReturn(-1);
+    void identifyBadValuesLesserThanOne() {
+        when(trickedRandom.nextInt(Dice.FACES)).thenReturn(-1);
         theDice = new Dice(trickedRandom);
-		assertThrows(RuntimeException.class, () -> {
-			theDice.roll();
-		} );
-    }
-	
+		assertThrows(RuntimeException.class, () -> theDice.roll());
+	}
 
 }
